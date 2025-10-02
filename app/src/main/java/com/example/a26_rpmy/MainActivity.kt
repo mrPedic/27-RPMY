@@ -68,16 +68,18 @@ class MainActivity : ComponentActivity() {
 }
 @Composable
 fun MainScreen(navController: NavController) {
-    // Определяем тип устройства на основе ширины экрана
     val configuration = LocalConfiguration.current
-    val screenWidth = configuration.screenWidthDp.dp
-    val isTabletLayout = screenWidth >= 600.dp
+    val screenWidth = configuration.screenWidthDp
+    val screenHeight = configuration.screenHeightDp
+    val smallestWidth = configuration.smallestScreenWidthDp
+
+    // Комбинированная проверка для точного определения планшетов
+    val isTabletLayout = smallestWidth >= 600 ||
+            (screenWidth >= 600 && screenHeight >= 600)
 
     if (isTabletLayout) {
-        // Горизонтальная/планшетная версия
         TabletWorkoutScreen(navController)
     } else {
-        // Вертикальная/телефонная версия
         PhoneWorkoutScreen(navController)
     }
 }
